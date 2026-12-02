@@ -125,8 +125,6 @@
   }
 
   /* ── Floating table of contents ── */
-  let sectionObserver = null;
-
   function buildToc() {
     document.querySelector(".toc")?.remove();
     tocLinks = [];
@@ -406,10 +404,6 @@
   function initPage() {
     document.documentElement.dataset.currentPath = location.pathname;
     clearTimeout(revealFallback);
-    if (sectionObserver) {
-      sectionObserver.disconnect();
-      sectionObserver = null;
-    }
 
     applyLang(false);
 
@@ -463,28 +457,12 @@
       });
     });
 
-    const headings = [...document.querySelectorAll(".prose:not([hidden]) h2")];
-    if (headings.length >= 3 && !reduced && "IntersectionObserver" in window) {
-      const navLinks = [...document.querySelectorAll('.topnav a[href^="#"]')].filter(
-        (link) => new URL(link.href, location.href).pathname === location.pathname
-      );
-      if (navLinks.length) {
-        sectionObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              navLinks.forEach((link) =>
-                link.classList.toggle("is-active", link.hash === `#${entry.target.id}`)
-              );
-            });
-          },
-          { rootMargin: "-25% 0px -65% 0px" }
-        );
-        navLinks.forEach((link) => {
-          const target = document.getElementById(link.hash.slice(1));
-          if (target) sectionObserver.observe(target);
-        });
-      }
+    const blogLink = document.querySelector('.topnav a[href="/blog/"]');
+    if (blogLink) {
+      const onBlog = location.pathname.startsWith("/blog");
+      blogLink.classList.toggle("is-active", onBlog);
+      if (onBlog) blogLink.setAttribute("aria-current", "page");
+      else blogLink.removeAttribute("aria-current");
     }
 
     const article = document.querySelector(".prose:not([hidden])");

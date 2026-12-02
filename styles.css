@@ -379,7 +379,7 @@ input:focus-visible {
   transform: translate(-50%, var(--py, 0px));
   font-size: 15vw;
   font-weight: 500;
-  line-height: 0.8;
+  line-height: 0.9;
   letter-spacing: -0.09em;
   white-space: nowrap;
   background: linear-gradient(
@@ -423,7 +423,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  margin-top: 8.5rem;
+  margin-top: 12rem;
 }
 
 .avatar {
@@ -1041,12 +1041,25 @@ a.post-row:hover .post-date {
 }
 
 @media (max-width: 720px) {
+  .topbar-inner {
+    gap: 0.75rem;
+  }
+
   .topnav {
+    gap: 0.7rem;
+    margin-left: auto;
+    overflow-x: auto;
+    font-size: 0.72rem;
+    scrollbar-width: none;
+  }
+
+  .topnav::-webkit-scrollbar {
     display: none;
   }
 
   .cmdk-trigger {
-    margin-left: auto;
+    padding: 0.25rem 0.45rem;
+    font-size: 0.68rem;
   }
 }
 
