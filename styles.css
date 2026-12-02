@@ -379,7 +379,8 @@ input:focus-visible {
   transform: translate(-50%, var(--py, 0px));
   font-size: 15vw;
   font-weight: 500;
-  line-height: 0.9;
+  line-height: 1.1;
+  padding-bottom: 0.16em;
   letter-spacing: -0.09em;
   white-space: nowrap;
   background: linear-gradient(
