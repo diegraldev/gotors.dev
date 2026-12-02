@@ -16,23 +16,128 @@
     <canvas class="grain" id="grain" aria-hidden="true"></canvas>
 
     <main class="shell shell--post">
-      <a class="back fade" href="./" style="animation-delay: 0s">
-        <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path
-            fill-rule="evenodd"
-            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-            clip-rule="evenodd"
-          />
-        </svg>
-        blog
-      </a>
+      <nav class="post-nav fade" style="animation-delay: 0s" aria-label="Post">
+        <a class="back" href="./">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          blog
+        </a>
 
-      <header class="post-head fade" style="animation-delay: 0.05s">
-        <h1>Prompt Bias</h1>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="en" aria-pressed="false">en</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" data-set-lang="es" aria-pressed="true">es</button>
+        </div>
+      </nav>
+
+      <header
+        class="post-head fade"
+        data-title-en="Prompt Bias — @diegral blog"
+        data-title-es="Prompt Bias — @diegral blog"
+        style="animation-delay: 0.05s"
+      >
+        <h1 data-lang="en" hidden>Prompt Bias</h1>
+        <h1 data-lang="es">Prompt Bias</h1>
         <time datetime="2026-12-02">2026-12-02</time>
       </header>
 
-      <article class="prose fade" style="animation-delay: 0.1s">
+      <article class="prose fade" data-lang="en" hidden style="animation-delay: 0.1s">
+        <p>A prompt with too many decisions takes the place of reasoning. If you tell the model which function to create, in which file, with which pattern and in what order, it is no longer solving your problem: it is transcribing your solution. And when your solution was worse than the one the model could have found, the result comes out worse than if you had written nothing.</p>
+
+        <p>That is prompt bias: information you inserted too early, which the model treats as an absolute requirement.</p>
+
+        <p>It sounds like a paradox because for a while we kept hearing the hype of &#39;prompt engineering&#39;: give a role, give context, be specific, add examples. With frontier models the balance shifted. You no longer need to explain how to program; you need to explain what problem exists and what a correct result looks like.</p>
+
+        <h2>The bias walks in through the door of details</h2>
+
+        <p>An everyday request makes it obvious. “Buy me whole wheat bread, brand X, from the bakery on the corner, the 400 gram loaf.” If the bakery is closed, you come back with no bread. If you say “I need bread for tomorrow&#39;s breakfast”, you come back with something that works. The brand and the store were your assumptions, not your needs.</p>
+
+        <p>In software it is the same. These are the places where bias slips in without you noticing:</p>
+
+        <ul>
+          <li><strong>The exact feature.</strong> “Add an export-to-CSV button on the orders table”. Maybe the real problem was that the team was copying data by hand and a filtered view solved it without exporting anything.</li>
+          <li><strong>The step-by-step method.</strong> “First create the service, then the repository, then the DTO”. The model follows the order even when the design calls for something else.</li>
+          <li><strong>The premature stack.</strong> “Use Redis for the cache” when the bottleneck was a query without an index.</li>
+          <li><strong>Closed examples.</strong> Two or three very specific examples teach the model the shape of your answer and also its limits.</li>
+          <li><strong>Accumulated rules.</strong> Twenty style instructions where several contradict each other, and the model picks the one that gets in its way the least.</li>
+        </ul>
+
+        <p>Every one of those lines is a design decision you made before you had information. Some will be right. The problem is that the model does not distinguish between “this is a requirement” and “this is what occurred to me at eleven at night”.</p>
+
+        <h2>Frontier models obey too well</h2>
+
+        <p>Much of the training of these models rewards following instructions. An explicit requirement weighs more than a general consideration, and rightly so: if you ask for something concrete, you expect that. The side effect is that the solution space closes. The model stops asking whether there was a better way because you already ruled it out for it.</p>
+
+        <p>There is also a mechanical cost. Long prompts spread attention across many things, and when two rules collide the model improvises a hierarchy. It does not fail for lack of capability: it fails because you gave it a worse problem. You asked it to guess which of your thirty constraints actually mattered.</p>
+
+        <h2>What belongs at the top</h2>
+
+        <p>The alternative is not a vague one-line prompt. It is a prompt at the right level of abstraction:</p>
+
+        <ul>
+          <li><strong>The goal.</strong> What has to happen in the world when this works. “A customer can recover their order without writing to support” says more than “create the /orders/:id/recover endpoint”.</li>
+          <li><strong>The expected behavior.</strong> Normal cases, edge cases, and what should happen when something fails.</li>
+          <li><strong>Two or three general rules.</strong> Stability over elegance. The simplest solution that solves the problem. And an explicit rejection criterion: if the change breaks compatibility with current clients, discard it.</li>
+        </ul>
+
+        <p>The rejection criterion is the highest-yield one and the one almost nobody writes. It tells the model what not to negotiate without telling it how to build.</p>
+
+        <h2>The @poteto case</h2>
+
+        <p>In late November, Lauren (@poteto), engineer at SpaceXSI, posted two ideas I really liked.</p>
+
+        <img src="../public/poteto-prompts.png" alt="Screenshot of @poteto&#39;s two posts about delusional prompting and the empirical approach" loading="lazy" />
+
+        <p>The first one: “your prompts should feel a little delusional”. The examples she gave do not ask for lukewarm patches.</p>
+
+        <ul>
+          <li>“make this 100x faster”</li>
+          <li>“delete half the codebase without breaking anything”</li>
+          <li>“turn every bug we have ever fixed into a property test”</li>
+          <li>“find all implicit invariants, formally prove them or find counterexamples”</li>
+        </ul>
+
+        <p>None of them say how. All of them change the search space. “Make this 100x faster” does not tell you what to optimize, but it forces you to find the real bottleneck instead of applying the usual micro-optimizer. “Delete half the codebase without breaking anything” turns test coverage into the problem, not a side effect.</p>
+
+        <p>The next day she added the second piece: “it is kind of a cheat code to sprinkle in &quot;empirical(ly)&quot; into your prompts”, instructions like “be empirical” and “prove empirically” are key today. The word does concrete work: it moves the answer from what sounds reasonable toward what can be checked. A model you ask for empiricism measures, compares and shows the result, instead of handing over the first plausible explanation.</p>
+
+        <h2>Ask for evidence, not prose</h2>
+
+        <p>“Optimize this query” invites a well-written answer. “Measure the time of this query, try three variants and tell me which is fastest with the numbers” invites an experiment. The difference is not in the model, it is in the success criterion you gave it.</p>
+
+        <p>This applies outside code. “Improve onboarding” is a wish. “Measure how many users complete signup in under five minutes, try two versions and tell me which works better with data” is a task. The second can be rejected with evidence; the first can only be argued about.</p>
+
+        <h2>What a shorter prompt looks like</h2>
+
+        <p>A biased prompt usually starts by describing the solution. A useful prompt starts by describing the problem and ends with how to verify it.</p>
+
+        <pre><code>The search endpoint takes ~900 ms in production with 50k rows
+        bring it under 150 ms without changing the API contract
+        same results, same order, same behavior, without breaking anything
+        do not add new infrastructure; if something breaks compatibility, discard it
+        verify with before-and-after measurements, and show the numbers</code></pre>
+
+        <p>There are no instructions about indexes, caching or refactors in there. There is a goal, a limit and a way to check. The model can be wrong, but it is wrong while exploring, not while executing your bad decision.</p>
+
+        <h2>The human still filters</h2>
+
+        <p>None of these ideas removes review. It moves it. Instead of reviewing whether the model followed your instructions, you review whether the result solves the problem. And the feedback you give becomes criteria again, not orders: “this breaks retries when the network fails”, “I prefer variant two because it does not touch the database”, “the empty-orders case is missing”.</p>
+
+        <p>That feedback is the part that cannot be fully automated, because it comes from knowing what matters in your context. A long prompt tries to guess it in advance. The conversation discovers it.</p>
+
+        <h2>What I take away</h2>
+
+        <p>If you catch yourself writing the design inside the prompt, delete it and turn it into an acceptance criterion. Describe the goal, the expected behavior and two or three rules that are not negotiable. Then let the model propose, ask for evidence and correct with real criteria.</p>
+
+        <p>Prompt engineering went from writing instructions to deciding what not to say.</p>
+      </article>
+
+      <article class="prose fade" data-lang="es" style="animation-delay: 0.1s">
         <p>Un prompt con demasiadas decisiones ocupa el lugar del razonamiento. Si le dices al modelo qué función crear, en qué archivo, con qué patrón y en qué orden, ya no está resolviendo tu problema: está transcribiendo tu solución. Y cuando tu solución era peor que la que el modelo podía encontrar, el resultado sale peor que si no hubieras escrito nada.</p>
 
         <p>Eso es el prompt bias: información que metiste demasiado pronto y que el modelo trata como requisito absoluto.</p>
@@ -134,5 +239,6 @@
       </footer>
     </main>
     <script src="../grain.js" defer></script>
+    <script src="./lang.js"></script>
   </body>
 </html>

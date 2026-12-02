@@ -384,6 +384,61 @@ a.row:hover .underline {
   color: var(--text);
 }
 
+/* ── Post nav + language switch ── */
+.post-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.post-nav .back {
+  margin-bottom: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+
+.lang-switch button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lang-switch button:hover {
+  color: var(--text);
+}
+
+.lang-switch button.is-active {
+  color: #ffffff;
+}
+
+.lang-switch button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.lang-sep {
+  color: var(--muted);
+  opacity: 0.45;
+}
+
+[data-lang][hidden] {
+  display: none;
+}
+
 .post-head {
   margin-bottom: 2.25rem;
   padding-bottom: 2rem;
@@ -499,7 +554,8 @@ a.row:hover .underline {
   .arrow,
   .row-name,
   .post-title,
-  .site-footer a {
+  .site-footer a,
+  .lang-switch button {
     transition: none;
   }
 }
