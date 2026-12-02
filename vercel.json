@@ -1,5 +1,17 @@
 {
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/blog/prompt-bias-prompt-detallado-empeora-resultado",
+      "destination": "/blog/prompt-bias",
+      "permanent": true
+    },
+    {
+      "source": "/blog/prompt-bias-prompt-detallado-empeora-resultado.html",
+      "destination": "/blog/prompt-bias",
+      "permanent": true
+    }
+  ]
 }

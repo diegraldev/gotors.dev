@@ -16,7 +16,22 @@
   </head>
   <body>
     <div class="glow" aria-hidden="true"></div>
-    <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+
+    <header class="topbar" id="top">
+      <div class="topbar-inner">
+        <a class="brand" href="../" aria-label="Home">diegral</a>
+        <nav class="topnav" aria-label="Primary">
+          <a href="../#about">about</a>
+          <a href="../#experience">experience</a>
+          <a href="../#projects">projects</a>
+          <a href="../#stack">stack</a>
+          <a href="./">blog</a>
+        </nav>
+        <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Open command menu"><kbd>⌘K</kbd></button>
+      </div>
+    </header>
 
     <main class="shell shell--post">
       <nav class="post-nav fade" style="animation-delay: 0s" aria-label="Post">
@@ -538,7 +553,9 @@
         <a href="mailto:diegoantv31@gmail.com" aria-label="Email">mail</a>
       </footer>
     </main>
-    <script src="../grain.js" defer></script>
-    <script src="./lang.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+    <script src="../scene.js" defer></script>
+    <script src="../field.js" defer></script>
+    <script src="../ui.js" defer></script>
   </body>
 </html>

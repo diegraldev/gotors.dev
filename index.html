@@ -22,24 +22,37 @@
   </head>
   <body>
     <div class="glow" aria-hidden="true"></div>
-    <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+
+    <header class="topbar" id="top">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="Home">diegral</a>
+        <nav class="topnav" aria-label="Primary">
+          <a href="#about">about</a>
+          <a href="#experience">experience</a>
+          <a href="#projects">projects</a>
+          <a href="#stack">stack</a>
+          <a href="blog/">blog</a>
+        </nav>
+        <button class="cmdk-trigger" type="button" data-cmdk-open aria-label="Open command menu"><kbd>⌘K</kbd></button>
+      </div>
+    </header>
 
     <main class="shell">
-      <header class="intro fade" style="animation-delay: 0s">
-        <div class="identity">
-          <img class="avatar" src="public/me.png" alt="Diego Torres" />
-          <div>
-            <h1 class="name">@diegral</h1>
-            <p class="tagline">I like ai and software</p>
-          </div>
+      <section class="hero fade" id="about" style="animation-delay: 0s">
+        <div class="hero-giant" aria-hidden="true">diegral</div>
+        <h1 class="hero-name">@diegral</h1>
+        <div class="hero-body">
+          <img class="avatar" src="public/me.webp" alt="Diego Torres" width="76" height="76" decoding="async" />
+          <p class="hero-desc">
+            18yo, studying data science &amp; AI engineering. Figuring out deep
+            learning, into agents and open source.
+          </p>
         </div>
-        <p class="bio">
-          18yo, studying data science &amp; AI engineering. Figuring out deep
-          learning, into agents and open source.
-        </p>
-      </header>
+      </section>
 
-      <section class="section fade" id="experience" style="animation-delay: 0.1s">
+      <section class="section fade" id="experience" style="animation-delay: 0.08s">
         <div class="section-head">
           <h2 class="section-title">experience</h2>
         </div>
@@ -61,18 +74,12 @@
         </div>
       </section>
 
-      <section class="section fade" id="projects" style="animation-delay: 0.15s">
+      <section class="section fade" id="projects" style="animation-delay: 0.14s">
         <div class="section-head">
           <h2 class="section-title">projects</h2>
         </div>
-
         <div class="rows">
-          <a
-            class="row"
-            href="https://github.com/diegraldev/TecniBus"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="row" href="https://github.com/diegraldev/TecniBus" target="_blank" rel="noopener noreferrer">
             <div class="row-main">
               <span class="row-name">TecniBus</span>
               <span class="row-meta">— React Native app</span>
@@ -83,12 +90,7 @@
             </svg>
             <span class="underline"></span>
           </a>
-          <a
-            class="row"
-            href="https://github.com/diegraldev/AgentHQ"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="row" href="https://github.com/diegraldev/AgentHQ" target="_blank" rel="noopener noreferrer">
             <div class="row-main">
               <span class="row-name">AgentHQ</span>
               <span class="row-meta">— HQ where AI agents work and interact</span>
@@ -99,12 +101,7 @@
             </svg>
             <span class="underline"></span>
           </a>
-          <a
-            class="row"
-            href="https://github.com/diegraldev/PlasmaKde-Dynamic-Islands"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="row" href="https://github.com/diegraldev/PlasmaKde-Dynamic-Islands" target="_blank" rel="noopener noreferrer">
             <div class="row-main">
               <span class="row-name">PlasmaKde-Dynamic-Islands</span>
               <span class="row-meta">— dynamic island for KDE Plasma 6</span>
@@ -115,12 +112,7 @@
             </svg>
             <span class="underline"></span>
           </a>
-          <a
-            class="row"
-            href="https://github.com/diegraldev/rgb-backlight"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="row" href="https://github.com/diegraldev/rgb-backlight" target="_blank" rel="noopener noreferrer">
             <div class="row-main">
               <span class="row-name">rgb-backlight</span>
               <span class="row-meta">— keyboard &amp; mouse RGB control for KDE Plasma</span>
@@ -131,12 +123,7 @@
             </svg>
             <span class="underline"></span>
           </a>
-          <a
-            class="row"
-            href="https://github.com/diegraldev/better-zen"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="row" href="https://github.com/diegraldev/better-zen" target="_blank" rel="noopener noreferrer">
             <div class="row-main">
               <span class="row-name">better-zen</span>
               <span class="row-meta">— glassmorphic userChrome for Zen Browser</span>
@@ -168,11 +155,14 @@
         </div>
       </section>
 
-      <section class="section section--link fade" id="blog" style="animation-delay: 0.25s">
+      <section class="section section--link fade" id="blog" style="animation-delay: 0.26s">
+        <div class="section-head">
+          <h2 class="section-title">writing</h2>
+        </div>
         <div class="rows">
           <a class="row" href="blog/">
             <div class="row-main">
-              <span class="row-name">blog</span>
+              <span class="row-name">read the blog</span>
               <span class="row-meta">— thoughts on tech, software and other things</span>
             </div>
             <svg class="arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -184,16 +174,19 @@
         </div>
       </section>
 
-      <footer class="site-footer fade" style="animation-delay: 0.3s">
+      <footer class="site-footer fade" style="animation-delay: 0.32s">
         <a href="https://github.com/diegraldev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a>
         <a href="https://x.com/diegraldev" target="_blank" rel="noopener noreferrer" aria-label="X">x</a>
         <a href="https://www.youtube.com/@diegraldev" target="_blank" rel="noopener noreferrer" aria-label="YouTube">yt</a>
         <a href="https://www.linkedin.com/in/diego-tv" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">li</a>
-        <a href="mailto:diegoantv31@gmail.com" aria-label="Email">mail</a>
+        <a href="mailto:diegoantv31@gmail.com" aria-label="Email" data-copy="diegoantv31@gmail.com">mail</a>
         <span class="footer-note">available for work</span>
       </footer>
     </main>
 
-    <script src="grain.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+    <script src="scene.js" defer></script>
+    <script src="field.js" defer></script>
+    <script src="ui.js" defer></script>
   </body>
 </html>
