@@ -374,7 +374,7 @@ input:focus-visible {
 
 .hero-giant {
   position: absolute;
-  top: -4rem;
+  top: -5.5rem;
   left: 50%;
   transform: translate(-50%, var(--py, 0px));
   font-size: 15vw;
@@ -424,7 +424,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  margin-top: 12rem;
+  margin-top: 14rem;
 }
 
 .avatar {
