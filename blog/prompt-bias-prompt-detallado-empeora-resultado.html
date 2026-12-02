@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Bias — @diegral blog</title>
+    <meta name="description" content="El prompt engineering hiperdetallado puede empeorar los resultados con modelos frontier. Qué es el prompt bias, cómo evitarlo y qué enseñan los prompts de @poteto." />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+    <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+
+    <main class="shell shell--post">
+      <a class="back fade" href="./" style="animation-delay: 0s">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        blog
+      </a>
+
+      <header class="post-head fade" style="animation-delay: 0.05s">
+        <h1>Prompt Bias</h1>
+        <time datetime="2026-12-02">2026-12-02</time>
+      </header>
+
+      <article class="prose fade" style="animation-delay: 0.1s">
+        <p>Un prompt con demasiadas decisiones ocupa el lugar del razonamiento. Si le dices al modelo qué función crear, en qué archivo, con qué patrón y en qué orden, ya no está resolviendo tu problema: está transcribiendo tu solución. Y cuando tu solución era peor que la que el modelo podía encontrar, el resultado sale peor que si no hubieras escrito nada.</p>
+
+        <p>Eso es el prompt bias: información que metiste demasiado pronto y que el modelo trata como requisito absoluto.</p>
+
+        <p>Suena a paradoja porque llevamos tiempo escuchando el humo del &#39;prompt engineering&#39;, que hay que dar rol, contexto, ser específico y añadir ejemplos. Con modelos frontier la balanza se movió, ya no hace falta explicarles cómo programar; hace falta explicarles qué problema existe y cómo se ve un resultado correcto.</p>
+
+        <h2>El sesgo entra por la puerta de los detalles</h2>
+
+        <p>Un pedido cotidiano lo deja claro. «Cómprame pan integral, de la marca X, en la panadería de la esquina, la barra de 400 gramos». Si la panadería está cerrada, vuelves sin pan. Si dices «necesito pan para el desayuno de mañana», vuelves con algo que sirve. La marca y la tienda eran suposiciones tuyas, no necesidades.</p>
+
+        <p>En software pasa igual. Estos son los sitios donde el sesgo se cuela sin que lo notes:</p>
+
+        <ul>
+          <li><strong>La feature exacta.</strong> «Agrega un botón de exportar a CSV en la tabla de pedidos». Quizá el problema real era que el equipo copiaba datos a mano y una vista filtrada lo resolvía sin exportar nada.</li>
+          <li><strong>El método paso a paso.</strong> «Primero crea el servicio, luego el repositorio, luego el DTO». El modelo sigue el orden aunque el diseño pida otra cosa.</li>
+          <li><strong>El stack prematuro.</strong> «Usa Redis para la caché» cuando el cuello de botella estaba en una consulta sin índice.</li>
+          <li><strong>Los ejemplos cerrados.</strong> Dos o tres ejemplos muy específicos le enseñan al modelo la forma de tu respuesta y también sus límites.</li>
+          <li><strong>Las reglas acumuladas.</strong> Veinte instrucciones de estilo donde varias se contradicen y el modelo elige la que menos le estorba.</li>
+        </ul>
+
+        <p>Cada línea de esas es una decisión de diseño que tomaste antes de tener información. Algunas serán correctas. El problema es que el modelo no distingue entre «esto es un requisito» y «esto es lo que se me ocurrió a las once de la noche».</p>
+
+        <h2>Los modelos frontier obedecen demasiado bien</h2>
+
+        <p>Gran parte del entrenamiento de estos modelos premia seguir instrucciones. Un requisito explícito pesa más que una consideración general, y con razón: si pides algo concreto, esperas eso. El efecto secundario es que el espacio de soluciones se cierra. El modelo deja de preguntarse si había una forma mejor porque tú ya la descartaste por él.</p>
+
+        <p>También hay un costo mecánico. Los prompts largos reparten la atención entre muchas cosas, y cuando dos reglas chocan el modelo improvisa una jerarquía. No falla por falta de capacidad: falla porque le diste un problema peor. Le pediste que adivinara cuál de tus treinta restricciones importaba de verdad.</p>
+
+        <h2>Qué conviene poner arriba</h2>
+
+        <p>La alternativa no es un prompt vago de una línea. Es un prompt con el nivel de abstracción correcto:</p>
+
+        <ul>
+          <li><strong>El objetivo.</strong> Qué tiene que pasar en el mundo cuando esto funcione. «Que un cliente pueda recuperar su pedido sin escribir a soporte» dice más que «crea el endpoint /orders/:id/recover».</li>
+          <li><strong>El comportamiento esperado.</strong> Casos normales, casos raros y qué debe pasar cuando algo falla.</li>
+          <li><strong>Dos o tres reglas generales.</strong> Estabilidad por encima de elegancia. La solución más simple que resuelva el problema. Y un criterio de rechazo explícito: si el cambio rompe compatibilidad con los clientes actuales, descártalo.</li>
+        </ul>
+
+        <p>El criterio de rechazo es el que más rendimiento da y el que casi nadie escribe. Le dice al modelo qué no negociar sin decirle cómo construir.</p>
+
+        <h2>El caso de @poteto</h2>
+
+        <p>A finales de noviembre, Lauren (@poteto) ingeniera de SpaceXSI publicó dos ideas que me gustaron mucho.</p>
+
+        <img src="../public/poteto-prompts.png" alt="Captura de los dos posts de @poteto sobre delusional prompting y enfoque empírico" loading="lazy" />
+
+        <p>La primera: «your prompts should feel a little delusional». Los ejemplos que dio no piden parches tibios.</p>
+
+        <ul>
+          <li>«make this 100x faster»</li>
+          <li>«delete half the codebase without breaking anything»</li>
+          <li>«turn every bug we have ever fixed into a property test»</li>
+          <li>«find all implicit invariants, formally prove them or find counterexamples»</li>
+        </ul>
+
+        <p>Ninguno dice cómo. Todos cambian el espacio de búsqueda. «Hazlo 100x más rápido» no te dice qué optimizar, pero obliga a buscar el cuello de botella real en vez de aplicar el microoptimizador de siempre. «Borra la mitad del código sin romper nada» convierte la cobertura de tests en el problema, no en un efecto secundario.</p>
+
+        <p>Al día siguiente añadió la segunda pieza: «it is kind of a cheat code to sprinkle in &quot;empirical(ly)&quot; into your prompts», instrucciones como «be empirical» y «prove empirically» son clave hoy en día. La palabra hace un trabajo concreto: mueve la respuesta desde lo que suena razonable hacia lo que se puede comprobar. Un modelo al que le pides empirismo mide, compara y muestra el resultado, en lugar de entregar la primera explicación plausible.</p>
+
+        <h2>Pedir evidencia, no prosa</h2>
+
+        <p>«Optimiza esta consulta» invita a una respuesta bien redactada. «Mide el tiempo de esta consulta, prueba tres variantes y dime cuál es la más rápida con los números» invita a un experimento. La diferencia no está en el modelo, está en el criterio de éxito que le diste.</p>
+
+        <p>Esto aplica fuera del código. «Mejora el onboarding» es un deseo. «Mide cuántos usuarios completan el alta en menos de cinco minutos, prueba dos versiones y dime cuál funciona mejor con datos» es una tarea. La segunda se puede rechazar con evidencia; la primera solo se puede discutir.</p>
+
+        <h2>Cómo se ve un prompt más corto</h2>
+
+        <p>El prompt con sesgo suele empezar describiendo la solución. El prompt útil empieza describiendo el problema y termina con la forma de verificarlo.</p>
+
+        <pre><code>El endpoint de búsqueda tarda ~900 ms en producción con 50k filas
+        bajalo a menos de 150 ms sin cambiar el contrato de la API
+        mismos resultados, mismo orden, mismo comportamiento sin romper nada
+        no agregar infraestructura nueva; si algo rompe compatibilidad, descártalo
+        verifica con mediciones antes y después, y muestra los números</code></pre>
+
+        <p>Ahí no hay instrucciones sobre índices, caché ni refactors. Hay un objetivo, un límite y una forma de comprobar. El modelo puede equivocarse, pero se equivoca explorando, no ejecutando tu mala decisión.</p>
+
+        <h2>El humano sigue filtrando</h2>
+
+        <p>Ninguna de estas ideas elimina la revisión. La cambia de lugar. En vez de revisar si el modelo siguió tus instrucciones, revisas si el resultado resuelve el problema. Y el feedback que das vuelve a ser criterio, no órdenes: «esto rompe los reintentos cuando la red falla», «prefiero la variante dos porque no toca la base», «falta el caso de pedidos vacíos».</p>
+
+        <p>Ese feedback es el que no se puede automatizar del todo, porque viene de saber qué te importa en tu contexto. Un prompt largo intenta adivinar eso por adelantado. La conversación lo descubre.</p>
+
+        <h2>Lo que me llevo</h2>
+
+        <p>Si te descubres escribiendo el diseño dentro del prompt, bórralo y conviértelo en un criterio de aceptación. Describe el objetivo, el comportamiento esperado y dos o tres reglas que no se negocian. Después deja que el modelo proponga, pide evidencia y corrige con criterio real.</p>
+
+        <p>El prompt engineering pasó de escribir instrucciones a decidir qué no decir.</p>
+      </article>
+
+      <footer class="site-footer fade" style="animation-delay: 0.15s">
+        <a href="./">back</a>
+        <a href="https://github.com/diegraldev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a>
+        <a href="https://x.com/diegraldev" target="_blank" rel="noopener noreferrer" aria-label="X">x</a>
+        <a href="https://www.youtube.com/@diegraldev" target="_blank" rel="noopener noreferrer" aria-label="YouTube">yt</a>
+        <a href="https://www.linkedin.com/in/diego-tv" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">li</a>
+        <a href="mailto:diegoantv31@gmail.com" aria-label="Email">mail</a>
+        <span class="footer-note">available for work</span>
+      </footer>
+    </main>
+    <script src="../grain.js" defer></script>
+  </body>
+</html>
