@@ -610,6 +610,12 @@ a.row:hover .row-name {
   color: var(--muted);
 }
 
+.footer-note1{
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
 .footer-note::before {
   content: "";
   display: inline-block;
